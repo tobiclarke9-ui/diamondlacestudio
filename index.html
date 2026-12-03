@@ -269,7 +269,7 @@ footer img{width:84px;margin:0 auto 10px}
 <div class="sheet" id="bookSheet" role="dialog" aria-modal="true" aria-labelledby="bTitle"><div class="panel bk">
  <button class="x" type="button" data-close aria-label="Close">×</button>
  <div class="bkhead"><h3 class="foil" id="bTitle"></h3><p id="bSub"></p></div>
- <div class="bkembed" id="bEmbed" hidden><button class="back" type="button" id="bBack">‹ Back to options</button><iframe id="bFrame" title="Book your appointment" loading="lazy"></iframe></div>
+ <div class="bkembed" id="bEmbed" hidden><button class="back" type="button" id="bBack">‹ Back to options</button><iframe id="bFrame" title="Book your appointment" allow="payment *" allowpaymentrequest="true"></iframe></div>
  <div class="bkbody">
   <div class="bsteps">
    <div class="bstep" id="bStyleWrap"><p class="lbl"><span>1</span>How do you want it styled?</p><div class="opts three" id="bStyle"></div></div>
@@ -409,7 +409,7 @@ const cs=$("#calSheet");
 const EMBED=LIVE;
 $("#calSvc").innerHTML=CAL.map((s,i)=>`<button class="cs" type="button" data-c="${i}" aria-pressed="false"><span>${esc(s.n)}</span><b>${s.p}</b></button>`).join("");
 const pickCal=i=>{const s=CAL[i];cs.querySelectorAll(".cs").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c==i));
- $("#calView").innerHTML=EMBED?`<iframe src="${s.u}" title="Available times for ${esc(s.n)}"></iframe>`:`<div class="calcta"><p>Open dates and times for <strong>${esc(s.n)}</strong> are on the next screen.</p><a class="btn primary" href="${s.u}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2M8 17h2" stroke-width="2"/></svg> See open times</a></div>`};
+ $("#calView").innerHTML=EMBED?`<iframe src="${s.u}" title="Available times for ${esc(s.n)}" allow="payment *"></iframe>`:`<div class="calcta"><p>Open dates and times for <strong>${esc(s.n)}</strong> are on the next screen.</p><a class="btn primary" href="${s.u}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2M8 17h2" stroke-width="2"/></svg> See open times</a></div>`};
 $("#calSvc").addEventListener("click",e=>{const b=e.target.closest(".cs");if(b)pickCal(+b.dataset.c)});
 const openCal=name=>{open(cs);const i=CAL.findIndex(s=>s.n===name);if(i>-1)pickCal(i);else{cs.querySelectorAll(".cs").forEach(b=>b.setAttribute("aria-pressed","false"));$("#calView").innerHTML=""}};
 // sticky bar appears after the hero
